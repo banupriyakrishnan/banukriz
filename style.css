@@ -1,0 +1,480 @@
+/* =========================================================
+   COLOURS – change them here and the whole card updates
+   ========================================================= */
+:root {
+  --page:        #070708;  /* page background */
+  --card:        #141416;  /* card background */
+  --header:      #1c1c20;  /* card header */
+  --surface:     #1d1d22;  /* small boxes (contacts, services) */
+  --text:        #f4f4f5;  /* main text */
+  --muted:       #a8a8b0;  /* softer text */
+  --line:        #2c2c33;  /* thin lines and borders */
+  --red:         #d0103a;  /* buttons, photo circle */
+  --red-hover:   #e3214b;  /* buttons on hover */
+  --accent:      #ff7a59;  /* second colour in gradients (coral) */
+  --icon:        #ff6b7d;  /* icons (lighter red) */
+  --ok:          #4ade80;  /* "message sent" */
+  --error:       #ff6474;  /* "not sent" */
+
+  --gradient: linear-gradient(135deg, var(--red), var(--accent));
+
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-head: "Sora", var(--font);
+}
+
+/* ---------- Basics ---------- */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 24px 16px;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.55;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(800px 500px at 10% -10%, rgba(208, 16, 58, 0.28), transparent 60%),
+    radial-gradient(700px 500px at 110% 110%, rgba(255, 122, 89, 0.18), transparent 60%),
+    var(--page);
+  background-attachment: fixed;
+}
+
+/* Faint dotted texture over the page */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(to bottom, #000, transparent 80%);
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent 80%);
+}
+
+h1, h2, p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+
+::selection { background: var(--red); color: #fff; }
+
+/* Clear outline for keyboard users */
+:focus-visible {
+  outline: 2px solid var(--icon);
+  outline-offset: 3px;
+}
+
+/* Line icons */
+.icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- The card ---------- */
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.02),
+    0 30px 80px rgba(0, 0, 0, 0.6),
+    0 0 120px rgba(208, 16, 58, 0.08);
+  overflow: hidden;
+  animation: fade-in 0.7s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+/* Thin gradient line along the top of the card */
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--gradient);
+  z-index: 1;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.99); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- Header ---------- */
+.card-header {
+  position: relative;
+  background:
+    radial-gradient(600px 260px at 50% -40%, rgba(208, 16, 58, 0.35), transparent 70%),
+    var(--header);
+  padding: 40px 24px 32px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.photo-ring {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  padding: 4px;
+  border-radius: 50%;
+  background: conic-gradient(from 200deg, var(--red), var(--accent), var(--red));
+  box-shadow: 0 10px 40px rgba(208, 16, 58, 0.45);
+  flex-shrink: 0;
+  animation: rise 0.7s 0.1s both;
+}
+
+.photo-ring img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--card);
+  border: 4px solid var(--header);
+}
+
+.intro { animation: rise 0.7s 0.2s both; }
+
+.name {
+  font-family: var(--font-head);
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  background: linear-gradient(180deg, #fff 30%, #ffd3d9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.job-title {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #ffd6dc;
+  background: rgba(208, 16, 58, 0.16);
+  border: 1px solid rgba(255, 107, 125, 0.3);
+}
+
+.tagline {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.header-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: rise 0.7s 0.3s both;
+}
+
+.share-status {
+  min-height: 1.5em;
+  color: var(--muted);
+  font-size: 0.9rem;
+  word-break: break-all;
+}
+.share-status:empty { min-height: 0; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 22px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.2s, background-color 0.2s, border-color 0.2s, filter 0.2s;
+}
+
+.btn-red {
+  background: var(--gradient);
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(208, 16, 58, 0.35);
+}
+.btn-red:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: 0 12px 30px rgba(208, 16, 58, 0.5);
+}
+.btn-red:active { transform: translateY(0); }
+.btn-red:disabled { opacity: 0.6; cursor: wait; transform: none; }
+
+.btn-outline {
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+  border-color: var(--line);
+}
+.btn-outline:hover {
+  border-color: var(--icon);
+  background: rgba(255, 107, 125, 0.08);
+  transform: translateY(-2px);
+}
+
+/* ---------- Contact row ---------- */
+.contacts {
+  display: grid;
+  gap: 10px;
+  padding: 20px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.contact {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  transition: transform 0.2s, border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+.contact:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 107, 125, 0.45);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+}
+
+/* Icon inside a soft red badge */
+.contact .icon {
+  width: 44px;
+  height: 44px;
+  padding: 11px;
+  border-radius: 12px;
+  color: var(--icon);
+  background: rgba(208, 16, 58, 0.14);
+  transition: background 0.2s, color 0.2s;
+}
+.contact:hover .icon {
+  background: var(--gradient);
+  color: #fff;
+}
+
+.contact-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.contact-text strong { font-weight: 600; }
+.contact-text span {
+  color: var(--muted);
+  font-size: 0.88rem;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Services + form ---------- */
+.card-body {
+  display: grid;
+  gap: 36px;
+  padding: 32px 24px 36px;
+}
+
+h2 {
+  font-family: var(--font-head);
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+/* Small gradient bar before each heading */
+h2::before {
+  content: "";
+  width: 18px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--gradient);
+}
+
+.services ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  counter-reset: svc;
+}
+
+.services li {
+  counter-increment: svc;
+  position: relative;
+  padding: 14px 16px 14px 60px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.services li:hover {
+  border-color: rgba(255, 107, 125, 0.45);
+  transform: translateX(3px);
+}
+
+/* Numbers 01, 02 … */
+.services li::before {
+  content: counter(svc, decimal-leading-zero);
+  position: absolute;
+  left: 16px;
+  top: 14px;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1.05rem;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.services li strong { font-weight: 600; }
+.services li span { color: var(--muted); font-size: 0.93rem; }
+
+.muted { color: var(--muted); }
+
+/* Form */
+.interested {
+  padding: 24px;
+  background: linear-gradient(160deg, rgba(208, 16, 58, 0.08), transparent 55%), var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+#contact-form {
+  margin-top: 20px;
+  display: grid;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+label {
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: #d9d9de;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 12px 14px;
+  background: rgba(0, 0, 0, 0.35);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+textarea { resize: vertical; min-height: 120px; }
+input:hover, textarea:hover { border-color: #3d3d46; }
+input:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  border-color: var(--icon);
+  box-shadow: 0 0 0 4px rgba(255, 107, 125, 0.15);
+}
+
+.form-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-status { font-size: 0.95rem; color: var(--muted); }
+.form-status.is-ok { color: var(--ok); }
+.form-status.is-error { color: var(--error); }
+
+/* No animation for people who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* =========================================================
+   DESKTOP (960px and wider)
+   ========================================================= */
+@media (min-width: 960px) {
+  body { padding: 56px 24px; }
+
+  .card { max-width: 1100px; }
+
+  /* Photo | name | buttons, side by side */
+  .card-header {
+    flex-direction: row;
+    text-align: left;
+    gap: 32px;
+    padding: 44px 44px;
+    background:
+      radial-gradient(600px 300px at 0% 0%, rgba(208, 16, 58, 0.35), transparent 70%),
+      var(--header);
+  }
+  .photo-ring { width: 156px; height: 156px; }
+  .intro { flex: 1; }
+  .name { font-size: 3.1rem; }
+  .header-actions { width: 230px; }
+
+  /* Five contact tiles in one row */
+  .contacts {
+    /* email and address get a little more room */
+    grid-template-columns: 1fr 1.25fr 1fr 1fr 1.3fr;
+    gap: 12px;
+    padding: 24px 44px;
+  }
+  .contact {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 18px 16px;
+  }
+
+  /* Services (2) and form (3) side by side */
+  .card-body {
+    grid-template-columns: 2fr 3fr;
+    gap: 40px;
+    padding: 40px 44px 44px;
+  }
+  .interested { padding: 28px; }
+
+  /* Name and Email/phone side by side, message full width */
+  #contact-form { grid-template-columns: 1fr 1fr; }
+  .field-wide { grid-column: 1 / -1; }
+
+  .form-footer {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+  }
+}
