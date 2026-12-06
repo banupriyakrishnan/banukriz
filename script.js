@@ -5,7 +5,7 @@
    ========================================================= */
 
 // ---- Your details used by this script (edit here) ----
-const CARD_URL   = "https://banupriyakrishnan.github.io/BANUPRIYA-DC/";
+const CARD_URL   = "https://banupriyakrishnan.github.io/banukriz/";
 const CARD_TITLE = "Banupriya | Web Developer & Website Builder";
 const CARD_TEXT  = "Neat, polished websites, built with care.";
 const FORM_URL   = "https://formsubmit.co/ajax/bbabieunab@gmail.com";

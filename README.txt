@@ -2,7 +2,7 @@ BANUPRIYA – DIGITAL BUSINESS CARD
 =================================
 
 LIVE LINK
-  https://banupriyakrishnan.github.io/BANUPRIYA-DC/
+  https://banupriyakrishnan.github.io/banukriz/
   Share this link on WhatsApp, Instagram, email, etc.
 
 
