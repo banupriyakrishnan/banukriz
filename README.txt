@@ -7,7 +7,12 @@ LIVE LINK
 
 
 HOW FORM MESSAGES REACH YOU
-  When someone fills in the "Interested?" form, the message is sent
+  When someone presses "Send on WhatsApp", WhatsApp opens on their
+  phone or computer with their message already typed to your number
+  (+91 80568 62946). They press Send there and it arrives in your
+  WhatsApp. Change the number in script.js (WHATSAPP).
+
+  A copy of every message is also sent
   to bbabieunab@gmail.com by a free service called FormSubmit.
 
   The VERY FIRST time a message is sent, FormSubmit emails you an

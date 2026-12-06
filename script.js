@@ -9,6 +9,7 @@ const CARD_URL   = "https://banupriyakrishnan.github.io/banukriz/";
 const CARD_TITLE = "Banupriya | Web Developer & Website Builder";
 const CARD_TEXT  = "Neat, polished websites, built with care.";
 const FORM_URL   = "https://formsubmit.co/ajax/bbabieunab@gmail.com";
+const WHATSAPP   = "918056862946"; // country code + number, no + or spaces
 
 
 /* ---------- 1) Share Card ---------- */
@@ -89,8 +90,19 @@ form.addEventListener("submit", async (event) => {
     data._replyto = contact;
   }
 
+  // 1) Open WhatsApp with the message already typed in.
+  //    Must happen straight away, or the browser blocks the new tab.
+  const waText =
+    "Hi Banupriya, I'm " + name + ".\n\n" +
+    message + "\n\n" +
+    "Contact: " + contact;
+  const waUrl = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(waText);
+  const waTab = window.open(waUrl, "_blank");
+  if (waTab) waTab.opener = null;
+
+  // 2) Also email a copy, in case they don't press Send in WhatsApp
   sendBtn.disabled = true;
-  setStatus("Sending…", "");
+  setStatus("Opening WhatsApp…", "");
 
   try {
     const response = await fetch(FORM_URL, {
@@ -100,15 +112,18 @@ form.addEventListener("submit", async (event) => {
     });
     const result = await response.json().catch(() => ({}));
 
-    if (response.ok && String(result.success) === "true") {
-      setStatus("Message sent. Thank you, I will get back to you soon.", "ok");
-      form.reset();
-    } else {
-      throw new Error("Not sent");
-    }
+    if (!response.ok || String(result.success) !== "true") throw new Error("Not sent");
   } catch {
-    setStatus("Your message was not sent. Please try again, or call or email instead.", "error");
+    // Email copy failed: WhatsApp is still the main way, so nothing to tell the visitor
   } finally {
     sendBtn.disabled = false;
+  }
+
+  if (waTab) {
+    setStatus("WhatsApp opened. Press Send there to deliver your message. Thank you!", "ok");
+    form.reset();
+  } else {
+    // New tab was blocked: go to WhatsApp in this tab instead
+    window.location.href = waUrl;
   }
 });
